@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate ,Navigate  } from "react-router-dom";
 import { loginUser } from "../api/auth";
 import { useAuthStore } from "../store/useAuthStore";
 
@@ -13,16 +13,23 @@ function Login() {
   });
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      const data = await loginUser(form);
-      login(data);
-      navigate("/");
-    } catch (err) {
-      alert("Invalid credentials");
-    }
-  };
+  try {
+    const data = await loginUser(form);
+
+    login(data); // حفظ التوكن في Zustand
+    navigate("/", { replace: true }); // 🔥 التحويل للـ Home
+  } catch (err) {
+    alert("Invalid credentials");
+  }
+};
+const token = useAuthStore((state) => state.accessToken);
+
+if (token) {
+  return <Navigate to="/" />;
+}
+
 
   return (
     <div className="flex justify-center items-center min-h-screen">
@@ -53,6 +60,16 @@ function Login() {
         <button className="w-full bg-blue-600 text-white py-2 rounded">
           Sign In
         </button>
+        <p className="text-sm text-center">
+          Don’t have an account?
+        <span
+         onClick={() => navigate("/register")}
+          className="text-blue-600 cursor-pointer ml-1"
+  >
+           Sign Up
+         </span>
+</p>
+
       </form>
     </div>
   );

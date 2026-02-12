@@ -17,3 +17,14 @@ export const getProfile = async (token) => {
   });
   return data;
 };
+
+export const registerUser = async (formData) => {
+  const { data } = await API.post("/users/", {
+    name: formData.name,
+    email: formData.email,
+    password: formData.password,
+    avatar: "https://i.pravatar.cc/300",
+  });
+
+  return data;
+};

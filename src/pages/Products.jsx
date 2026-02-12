@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useProducts } from "../hooks/useProducts";
 import { useCategories } from "../hooks/useCategories";
 import { Link } from "react-router-dom";
-
+import { useCartStore } from "../store/useCartStore";
+import ProductCard from "../components/ProductCard";
 function Products() {
   const [page, setPage] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -27,26 +28,17 @@ function Products() {
             setPage(1);
           }}
           className={`px-4 py-2 rounded-full border ${
-            selectedCategory === null
-              ? "bg-blue-600 text-white"
-              : "bg-white"
+            selectedCategory === null ? "bg-blue-600 text-white" : "bg-white"
           }`}
         >
           All
         </button>
 
-        {categories?.map((cat) => (
+        {categories?.slice(0, 6).map((cat) => (
           <button
             key={cat.id}
-            onClick={() => {
-              setSelectedCategory(cat.id);
-              setPage(1);
-            }}
-            className={`px-4 py-2 rounded-full border ${
-              selectedCategory === cat.id
-                ? "bg-blue-600 text-white"
-                : "bg-white"
-            }`}
+            onClick={() => setSelectedCategory(cat.id)}
+            className="bg-white shadow rounded-lg p-3 hover:bg-blue-500 hover:text-white transition"
           >
             {cat.name}
           </button>
@@ -70,12 +62,8 @@ function Products() {
                 className="h-56 w-full object-cover"
               />
               <div className="p-4">
-                <h2 className="font-semibold line-clamp-1">
-                  {product.title}
-                </h2>
-                <p className="text-blue-600 font-bold mt-2">
-                  ${product.price}
-                </p>
+                <h2 className="font-semibold line-clamp-1">{product.title}</h2>
+                <p className="text-blue-600 font-bold mt-2">${product.price}</p>
               </div>
             </Link>
           ))}

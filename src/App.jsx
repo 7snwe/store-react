@@ -7,6 +7,7 @@ import Cart from './pages/Cart'
 import Login from './pages/Login'
 import Profile from './pages/Profile'
 import ProductDetails from './pages/ProductDetails'
+import Register from "./pages/Register";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/products" element={<Products />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
